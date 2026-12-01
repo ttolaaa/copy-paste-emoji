@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A happy little collection of cute emojis, symbols, and kaomoji. Find your favorite and click to copy.">
+  <title>Little Emoji — a little emoji, a lot of feeling</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3Z"/><path d="M20 2v4M18 4h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <header class="header">
+    <a class="brand" href="./" aria-label="Little Emoji home"><span class="brand-mark">✳</span> little<span class="brand-light">emoji</span><span class="brand-dot">.</span></a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <button class="nav-link selected" data-view="all">Explore emojis</button>
+      <button class="nav-link" data-view="favorites"><svg><use href="#i-heart"/></svg> My favorites <span id="favorite-count">0</span></button>
+    </nav>
+    <span class="header-note">a little joy, one click away <span>✧</span></span>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <p class="nav-label">YOUR LITTLE LIBRARY</p>
+      <nav class="library-nav" aria-label="Your library">
+        <button class="side-link active" data-view="all"><svg><use href="#i-grid"/></svg> All emojis <span id="total-count"></span></button>
+        <button class="side-link" data-view="popular"><svg><use href="#i-sparkles"/></svg> Popular picks <span class="tiny-dot"></span></button>
+        <button class="side-link" data-view="recent"><svg><use href="#i-clock"/></svg> Recently copied</button>
+        <button class="side-link" data-view="favorites"><svg><use href="#i-heart"/></svg> My favorites</button>
+      </nav>
+      <p class="nav-label categories-label">A LITTLE BIT OF EVERYTHING</p>
+      <nav id="category-nav" class="category-nav" aria-label="Emoji categories"></nav>
+      <div class="sidebar-note"><span class="note-flower">🌷</span><strong>Small things. Big feelings.</strong><p>For your bios, messages,<br>and everything in between.</p><span class="note-stars">✧ · ˚</span></div>
+      <div class="sidebar-bottom">Made for a little self-expression <span>♡</span></div>
+    </aside>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><span class="eyebrow"><span></span> YOUR DAILY DOSE OF CUTE</span>
+          <h1>A little emoji.<br>A lot of <span>feeling.</span><svg class="underline" viewBox="0 0 200 14" aria-hidden="true"><path d="M3 9Q80-3 196 6M28 13Q110 2 178 11"/></svg></h1>
+          <p>Find the perfect little thing to say it all.<br>Cute emojis, aesthetic symbols, and good vibes. Just click to copy.</p>
+          <div class="hero-meta"><span class="mini-emojis">🌷 🧸 ✨</span><span><strong id="hero-count"></strong> little ways to express yourself</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-star star-one">✧</span><span class="art-star star-two">✦</span><span class="art-star star-three">✧</span>
+          <div class="floating-emoji flower-card">🌷</div><div class="floating-emoji bear-card">🧸</div><div class="floating-emoji heart-card">💖</div>
+          <span class="art-caption">pick a little happiness</span><svg class="art-arrow" viewBox="0 0 85 55"><path d="M3 4q13 48 66 28m-13-6 14 6-7 13"/></svg>
+        </div>
+      </section>
+      <section class="trending-section" aria-labelledby="trending-title">
+        <div class="trend-head">
+          <div><span class="eyebrow"><span></span> TRENDING NOW <span class="mono-chip">B&amp;W</span></span><h2 id="trending-title">Black &amp; white aesthetics <span>✦</span></h2><p>The cute text symbols everyone is copying for bios, captions, and names. Tap one to copy.</p></div>
+          <button id="see-aesthetic" class="see-all">See all <span id="aesthetic-count"></span> <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div id="trend-grid" class="trend-grid"></div>
+      </section>
+      <section class="browser-section" aria-labelledby="section-title">
+        <div class="search-row">
+          <label class="search-box"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search emojis, moods, or a little something..." autocomplete="off" aria-label="Search emojis"><kbd>/</kbd></label>
+          <button id="surprise" class="surprise-button"><svg><use href="#i-sparkles"/></svg> Surprise me</button>
+        </div>
+        <div class="trending"><span>Popular searches</span><button data-search="aesthetic">aesthetic</button><button data-search="kitty">kitty</button><button data-search="bow">bow</button><button data-search="heart">heart</button><button data-search="divider">divider</button><button data-search="sparkles">sparkles <span>✧</span></button></div>
+        <div class="section-heading"><div><h2 id="section-title">All the little things <span>✦</span></h2><p id="section-description">A collection of cute, ready to copy.</p></div><div class="result-info"><span id="result-count"></span><label class="sort-label">Sort: <select id="sort" aria-label="Sort emojis"><option value="default">Curated</option><option value="name">Name A–Z</option></select></label></div></div>
+        <div class="filter-tabs" id="filter-tabs" aria-label="Filter by category"></div>
+        <div class="grid-help"><span><svg><use href="#i-copy"/></svg> Click to copy. Hover to save a favorite.</span><label class="collect-toggle"><input type="checkbox" id="collect-mode"><span class="switch"></span> Collect a combo</label></div>
+        <div id="emoji-grid" class="emoji-grid"></div>
+        <div id="empty-state" class="empty-state" hidden><span>☁️</span><h3>No little things here… yet.</h3><p id="empty-message"></p><button id="reset-filter">Explore all emojis <svg><use href="#i-arrow"/></svg></button></div>
+        <div class="end-note"><span>✧</span> A little something for every kind of you. <span>✧</span></div>
+      </section>
+      <footer><span>littleemoji. <span class="footer-muted">Small characters, endless possibilities.</span></span><span>Free to copy. Made to share. <span class="footer-heart">♡</span></span></footer>
+    </main>
+  </div>
+  <section id="combo-tray" class="combo-tray" aria-label="Your emoji combination" hidden><div><span class="tray-label">YOUR LITTLE COMBO</span><div id="combo-preview"></div></div><div class="tray-actions"><button id="clear-combo">Clear</button><button id="copy-combo" class="primary-button"><svg><use href="#i-copy"/></svg> Copy combo <span id="combo-count"></span></button></div></section>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
